@@ -1,0 +1,34 @@
+[Unit]
+Description=fsagent read-only monitoring agent
+Documentation=https://github.com/richardnorthcott/fsagent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/fsagent/agent.env
+ExecStart=/usr/local/bin/fsagent
+Restart=always
+RestartSec=5
+User=fsagent
+Group=fsagent
+StateDirectory=fsagent
+StateDirectoryMode=0700
+# The public agent never crosses a privilege boundary. Checks the service user
+# cannot read are reported as unavailable.
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/fsagent
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
